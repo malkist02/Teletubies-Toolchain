@@ -439,9 +439,9 @@ package_and_publish() {
     find "$install" -type f \( -path '*/bin/*' -o -name '*.so*' -o -name '*.a' \) \
         -exec strip --strip-unneeded {} \; 2>/dev/null || true
 
-    local asset_name="Alchemist-LLVM-${ver}-${rel_date}.tar.xz"
+    local asset_name="Teletubies-LLVM-${ver}-${rel_date}.tar.gz"
     msg "$LLVM_NAME: Packaging $asset_name..."
-    tar -C "$install" -cf - . | XZ_OPT='-9e -T0' xz -c > "$base/$asset_name"
+    tar -C "$install" -cf - . | XZ_OPT='-9e -T0' gz -c > "$base/$asset_name"
 
     msg "$LLVM_NAME: Publishing $asset_name to GitHub Release $release_tag..."
 
@@ -490,7 +490,7 @@ if [[ "$ENABLE_MLGO" -eq 1 ]]; then
     PIPELINE_PROFILE="Stage 1 ThinLTO Kernel Profile with MLGO"
 fi
 
-START_MSG="<b>🧪 Alchemist LLVM Toolchain Pipeline Started</b>
+START_MSG="<b>🧪 Teletubies LLVM Toolchain Pipeline Started</b>
 <b>Date:</b> <code>$rel_friendly_date</code>
 <b>Versions:</b> <code>Clang ${VERSIONS_DISPLAY}</code>
 <b>Profile:</b> $PIPELINE_PROFILE"
@@ -513,7 +513,7 @@ for VER in "${CLANG_VERSIONS[@]}"; do
     if is_already_released "$VER" "$CURRENT_VER"; then
         msg "⏭️  $LLVM_REF ($CURRENT_VER) is already published in GitHub Releases. Skipping!"
         RESULTS+=("• <b>Clang ${VER} (<code>${CURRENT_VER}</code>):</b> ⏭️ Skipped (Already released)")
-        tg_post_msg "<b>⏭️ Alchemist LLVM: Clang ${VER} Skipped</b>
+        tg_post_msg "<b>⏭️ Teletubies LLVM: Clang ${VER} Skipped</b>
 <b>Version:</b> <code>${CURRENT_VER}</code> (Already published in GitHub Releases)"
         continue
     fi
@@ -533,16 +533,16 @@ for VER in "${CLANG_VERSIONS[@]}"; do
     package_and_publish "$VER" "$CURRENT_VER" "$aosp_rev" "$base_desc"
 
     RESULTS+=("• <b>Clang ${VER} (<code>${CURRENT_VER}</code>):</b> ✅ Built & Published (<code>${aosp_rev}</code>)")
-    tg_post_msg "<b>✅ Alchemist LLVM: Clang ${VER} Published!</b>
+    tg_post_msg "<b>✅ Teletubies LLVM: Clang ${VER} Published!</b>
 <b>Version:</b> <code>${CURRENT_VER}</code>
 <b>Base:</b> <code>${base_desc}</code>
-<b>Asset:</b> <code>Alchemist-LLVM-${VER}-${rel_date}.tar.xz</code>
+<b>Asset:</b> <code>Teletubies-LLVM-${VER}-${rel_date}.tar.gz</code>
 <b>Release:</b> <code>$release_url</code>"
 done
 
 RESULTS_TEXT=$(printf "%s\n" "${RESULTS[@]}")
 
-SUMMARY_MSG="<b>🧪 Alchemist LLVM Build Pipeline Summary</b>
+SUMMARY_MSG="<b>🧪 Teletubies LLVM Build Pipeline Summary</b>
 <b>Date:</b> <code>$rel_friendly_date</code>
 
 <b>Results:</b>
