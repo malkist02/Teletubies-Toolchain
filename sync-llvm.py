@@ -2,7 +2,7 @@
 """Sync LLVM branches from Android Googlesource to Alchemist-LLVM.
 
 Clones source branches, rewrites committer information using git-filter-repo,
-and pushes them in chunks to Alchemist-LLVM. Skips versions if there are no
+and pushes them in chunks to Teletubies-LLVM. Skips versions if there are no
 new upstream commits since the last sync.
 """
 
@@ -32,10 +32,10 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 SOURCE_LLVM_URL: Final[str] = 'https://android.googlesource.com/toolchain/llvm-project'
 PREBUILTS_BASE_URL: Final[str] = 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86'
-DEFAULT_TARGET_REPO: Final[str] = 'nekoshirro/Alchemist-LLVM'
-DEFAULT_TARGET_USER: Final[str] = 'nekoshirro'
-DEFAULT_AUTHOR_NAME: Final[str] = 'Hafidz Muzakky'
-DEFAULT_AUTHOR_EMAIL: Final[str] = 'ais.muzakky@gmail.com'
+DEFAULT_TARGET_REPO: Final[str] = 'malkist02/Alchemist-LLVM'
+DEFAULT_TARGET_USER: Final[str] = 'malkist02'
+DEFAULT_AUTHOR_NAME: Final[str] = 'Teletubiez'
+DEFAULT_AUTHOR_EMAIL: Final[str] = 'malkist068@gmail.com'
 DEFAULT_CHUNKS: Final[int] = 16
 
 # Known stable fallbacks if remote head discovery fails
