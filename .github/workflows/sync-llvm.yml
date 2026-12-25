@@ -31,10 +31,10 @@ concurrency:
 
 jobs:
   sync-branches:
-    name: Sync LLVM to Alchemist-LLVM
+    name: Sync LLVM to Teletubies-LLVM
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Alchemist-Toolchain
+      - name: Checkout Teletubies-Toolchain
         uses: actions/checkout@v7
 
       - name: Set up Python
@@ -68,7 +68,7 @@ jobs:
           LLVM_PUSH_TOKEN: ${{ secrets.LLVM_PUSH_TOKEN || secrets.PAT_TOKEN || secrets.GH_TOKEN }}
         run: |
           if [ "${{ inputs.dry_run }}" != "true" ] && [ -z "$LLVM_PUSH_TOKEN" ]; then
-            echo "::error::LLVM_PUSH_TOKEN (or PAT_TOKEN) is not set in repository secrets! A Personal Access Token (PAT) with repo scope is required to push to nekoshirro/Alchemist-LLVM."
+            echo "::error::LLVM_PUSH_TOKEN (or PAT_TOKEN) is not set in repository secrets! A Personal Access Token (PAT) with repo scope is required to push to malkist02/Teletubies-LLVM."
             exit 1
           fi
 
