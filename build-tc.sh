@@ -22,9 +22,9 @@ err() {
     echo -e "\e[1;41m$*\e[0m" >&2
 }
 
-LLVM_NAME="🧪Alchemist LLVM"
-GH_OWNER="nekoshirro"
-LLVM_REPO="Alchemist-LLVM"
+LLVM_NAME="🧪Teletubies LLVM"
+GH_OWNER="malkist02"
+LLVM_REPO="Teletubies-LLVM"
 GH_REPO="$GH_OWNER/$LLVM_REPO"
 REPO_URL="https://github.com/$GH_REPO"
 
@@ -112,7 +112,7 @@ on_exit() {
         sed -E 's/\x1B\[[0-9;]*[a-zA-Z]//g' "$LOG_FILE" > "$clean_log" 2>/dev/null || cp "$LOG_FILE" "$clean_log"
 
         local target_name="${CURRENT_BUILD_TARGET:-Clang ${VERSIONS_DISPLAY:-unknown}}"
-        local fail_msg="<b>❌ Alchemist LLVM: Build Failed!</b>
+        local fail_msg="<b>❌ Teletubies LLVM: Build Failed!</b>
 <b>Target:</b> <code>$target_name</code>
 <b>Date:</b> <code>$rel_friendly_date</code>
 <b>Exit code:</b> <code>$exit_code</code>
@@ -482,7 +482,7 @@ do_deps
 
 VERSIONS_DISPLAY="${CLANG_VERSIONS[*]}"
 msg "========================================================"
-msg " Starting Alchemist LLVM Pipeline: Clang ${VERSIONS_DISPLAY}"
+msg " Starting Teletubies LLVM Pipeline: Clang ${VERSIONS_DISPLAY}"
 msg "========================================================"
 
 PIPELINE_PROFILE="Stage 1 ThinLTO Kernel Profile"
@@ -519,7 +519,7 @@ for VER in "${CLANG_VERSIONS[@]}"; do
     fi
 
     msg "🚀 Building $LLVM_REF ($CURRENT_VER)..."
-    tg_post_msg "<b>🔨 Alchemist LLVM: Building Clang ${VER}...</b>
+    tg_post_msg "<b>🔨 Teletubies LLVM: Building Clang ${VER}...</b>
 <b>Version:</b> <code>${CURRENT_VER}</code>
 <b>Profile:</b> $PIPELINE_PROFILE"
 
